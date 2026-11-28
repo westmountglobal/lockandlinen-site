@@ -2239,7 +2239,18 @@ def write_index():
 
   <section class="home-feature" aria-label="Field Notes">
     <div class="wrap">
-{dream_home_home_cards()}      <a class="fn-feature" href="field-notes/a-quiet-look-at-the-door/index.html">
+{dream_home_home_cards()}      <a class="fn-feature" href="field-notes/a-quiet-island-to-yourself/index.html">
+        <div class="thumb">
+          <img src="field-notes/a-quiet-island-to-yourself/hero.jpg" width="1600" height="900" alt="Aerial view of a quiet bay with red rock outcrops, a pale beach, pine-covered slopes and a few sailboats at anchor on calm water." />
+        </div>
+        <div class="body">
+          <p class="eyebrow">Field Notes</p>
+          <h2>A Quiet Island to Yourself</h2>
+          <p>A matching guide to the gear behind a self-sufficient island compound: container walls, a solar field, generators, rain catchment and filtration, a seed bank and greenhouse, a hidden dock, radios and first aid.</p>
+          <span class="btn-feature">Read the guide</span>
+        </div>
+      </a>
+      <a class="fn-feature" href="field-notes/a-quiet-look-at-the-door/index.html">
         <div class="thumb">
           <img src="field-notes/a-quiet-look-at-the-door/hero.jpg" width="1600" height="900" alt="A softly lit entryway at dusk, with a closed off-white front door, a brass lamp on an oak console, and linen curtains." />
         </div>
@@ -2556,6 +2567,7 @@ def write_field_notes():
     write_field_notes_quiet_pantry()
     write_field_notes_quiet_sun()
     write_field_notes_quiet_look()
+    write_field_notes_quiet_island()
     write_field_notes_dream_homes()
 
 
@@ -2580,7 +2592,15 @@ def write_field_notes_index():
         <p>Longer pieces on comfort that stays on, and the quiet objects that belong in these rooms. Written to be read through, with pictures.</p>
       </div>
       <div class="ideas-grid" style="margin-top:2rem;">
-{dream_home_index_cards()}        <a class="idea-card" href="a-quiet-look-at-the-door/index.html">
+{dream_home_index_cards()}        <a class="idea-card" href="a-quiet-island-to-yourself/index.html">
+          <div class="thumb"><img src="a-quiet-island-to-yourself/hero.jpg" alt="Aerial view of a quiet bay with red rock outcrops, a pale beach, pine-covered slopes and a few sailboats at anchor on calm water." /></div>
+          <div class="body">
+            <p class="eyebrow">Field Notes</p>
+            <h3>A Quiet Island to Yourself</h3>
+            <p>A matching guide to the gear behind a self-sufficient island compound: container walls, a solar field, generators, rain catchment and filtration, a seed bank and greenhouse, a hidden dock, radios and first aid.</p>
+          </div>
+        </a>
+        <a class="idea-card" href="a-quiet-look-at-the-door/index.html">
           <div class="thumb"><img src="a-quiet-look-at-the-door/hero.jpg" alt="A softly lit entryway at dusk, with a closed off-white front door, a brass lamp on an oak console, and linen curtains." /></div>
           <div class="body">
             <p class="eyebrow">Field Notes</p>
@@ -4115,6 +4135,69 @@ def patch_dream_homes_fr():
         path.write_text(html)
 
 
+def write_field_notes_quiet_island():
+    """Field Notes: A Quiet Island to Yourself."""
+    prefix = "../../"
+    slug = "a-quiet-island-to-yourself"
+    out = PUBLIC / "field-notes" / slug
+    out.mkdir(parents=True, exist_ok=True)
+    hero_alt = "Aerial view of a quiet bay with red rock outcrops, a pale beach, pine-covered slopes and a few sailboats at anchor on calm water."
+    body = (FIELD_NOTES_CONTENT / slug / "body-en.html").read_text()
+    ai_note = (
+        "Concept-home visuals elsewhere on this site are AI-generated. "
+        "Photographs on this page are Creative Commons images of real places, used for illustration; "
+        "they do not show the island described here or the products named here."
+    )
+    og = f"{SITE_URL}/field-notes/{slug}/social-en-1200x630.jpg"
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+{head_meta("A Quiet Island to Yourself: What a Self-Sufficient Compound Runs On \u2014 Lock & Linen", "A matching guide to the gear behind a self-sufficient island compound: container walls, a solar field, generators, rain catchment and filtration, a seed bank and greenhouse, a hidden dock, radios and first aid.", f"/field-notes/{slug}/", og)}
+{FAVICON.format(p=prefix)}<link rel="stylesheet" href="{prefix}css/site.css" />
+</head>
+<body>
+{header(prefix)}
+
+  <section class="hero fn-hero" aria-label="A Quiet Island to Yourself">
+    <img src="hero.jpg" width="1600" height="900" alt="{hero_alt}" />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">Field Notes</p>
+      <h1>A Quiet Island to Yourself</h1>
+      <p class="tagline">What a Self-Sufficient Compound Runs On</p>
+    </div>
+  </section>
+
+  <article class="fn-article">
+    <div class="wrap">
+{body}
+    </div>
+  </article>
+
+{footer(ai_note, prefix)}
+</body>
+</html>
+"""
+    (out / "index.html").write_text(html)
+
+
+def patch_unlisted_island_fr():
+    """Point the FR page at the French social image and the French ISED page."""
+    path = PUBLIC / "fr" / "field-notes" / "a-quiet-island-to-yourself" / "index.html"
+    if not path.exists():
+        return
+    html = path.read_text()
+    html = html.replace(
+        f"{SITE_URL}/field-notes/a-quiet-island-to-yourself/social-en-1200x630.jpg",
+        f"{SITE_URL}/field-notes/a-quiet-island-to-yourself/social-fr-1200x630.jpg",
+    )
+    html = html.replace(
+        "https://www.ised-isde.canada.ca/site/professional-radio-operator-certificate-services/en/frequently-asked-questions",
+        "https://www.ised-isde.canada.ca/site/services-certificats-professionels-operateur-radio/fr/foire-aux-questions",
+    )
+    path.write_text(html)
+
+
 def write_robots_and_sitemap():
     (PUBLIC / "robots.txt").write_text(
         f"""User-agent: *
@@ -4123,7 +4206,7 @@ Allow: /
 Sitemap: {SITE_URL}/sitemap.xml
 """
     )
-    paths = ["/", "/about.html", "/privacy/", "/contact/", "/guides/quiet-security-ideas/", "/guides/gear-wed-put-in-these-homes/", "/field-notes/", "/field-notes/when-the-grid-goes-dark/", "/field-notes/closed-up-for-the-evening/", "/field-notes/water-filtration-guide/", "/field-notes/a-door-you-dont-own/", "/field-notes/the-quiet-pantry/", "/field-notes/a-quiet-share-of-the-sun/", "/field-notes/a-quiet-look-at-the-door/"]
+    paths = ["/", "/about.html", "/privacy/", "/contact/", "/guides/quiet-security-ideas/", "/guides/gear-wed-put-in-these-homes/", "/field-notes/", "/field-notes/when-the-grid-goes-dark/", "/field-notes/closed-up-for-the-evening/", "/field-notes/water-filtration-guide/", "/field-notes/a-door-you-dont-own/", "/field-notes/the-quiet-pantry/", "/field-notes/a-quiet-share-of-the-sun/", "/field-notes/a-quiet-look-at-the-door/", "/field-notes/a-quiet-island-to-yourself/"]
     for s in STORIES:
         paths.append(f"/stories/{s['slug']}/")
     urls = []
@@ -4225,6 +4308,7 @@ def main():
     patch_unlisted_quiet_pantry_fr()
     patch_unlisted_solar_fr()
     patch_unlisted_cameras_fr()
+    patch_unlisted_island_fr()
     patch_dream_homes_fr()
     print("Patching FR gear page with public Field Notes products and checklist…")
     print(" ", gear_from_field_notes.patch_fr())
