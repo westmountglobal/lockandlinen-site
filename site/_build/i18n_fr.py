@@ -38,8 +38,13 @@ TRANSLATABLE_ATTRS = ("alt", "title", "aria-label", "placeholder", "data-label")
 META_KEYS = {"description", "og:title", "og:description", "twitter:title", "twitter:description", "og:image:alt"}
 NOINDEX_REDIRECTS = {"gear/index.html"}
 # Built and translated, but kept out of sitemap.xml (preview / unlisted pages).
-UNLISTED_PAGES = {
-}
+UNLISTED_PAGES = set()
+try:  # Blackout Essentials stays out of sitemap.xml until BLACKOUT_LISTED is True in build_site.py
+    from build_site import BLACKOUT_LISTED as _BLACKOUT_LISTED
+except Exception:
+    _BLACKOUT_LISTED = False
+if not _BLACKOUT_LISTED:
+    UNLISTED_PAGES.add("field-notes/blackout-essentials/index.html")
 CONTENT = ROOT / "site" / "_content"
 
 
@@ -48,6 +53,10 @@ def en_pages() -> list[Path]:
     for p in sorted(PUBLIC.rglob("*.html")):
         rel = p.relative_to(PUBLIC).as_posix()
         if rel.startswith("fr/") or re.match(r"google[0-9a-f]+\.html$", rel):
+            continue
+        if 'data-ll-en-only="1"' in p.read_text():
+            # English-only page (no French body yet): no FR twin, no EN|FR switch, no hreflang.
+            p.write_text(p.read_text().replace(' data-ll-en-only="1"', ""))
             continue
         out.append(p)
     return out

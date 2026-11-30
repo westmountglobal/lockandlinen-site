@@ -2239,7 +2239,7 @@ def write_index():
 
   <section class="home-feature" aria-label="Field Notes">
     <div class="wrap">
-{dream_home_home_cards()}      <a class="fn-feature" href="field-notes/a-quiet-island-to-yourself/index.html">
+{dream_home_home_cards()}{blackout_home_card()}      <a class="fn-feature" href="field-notes/a-quiet-island-to-yourself/index.html">
         <div class="thumb">
           <img src="field-notes/a-quiet-island-to-yourself/hero.jpg" width="1600" height="900" alt="Aerial view of a quiet bay with red rock outcrops, a pale beach, pine-covered slopes and a few sailboats at anchor on calm water." />
         </div>
@@ -2568,6 +2568,7 @@ def write_field_notes():
     write_field_notes_quiet_sun()
     write_field_notes_quiet_look()
     write_field_notes_quiet_island()
+    write_field_notes_blackout_essentials()
     write_field_notes_dream_homes()
 
 
@@ -2592,7 +2593,7 @@ def write_field_notes_index():
         <p>Longer pieces on comfort that stays on, and the quiet objects that belong in these rooms. Written to be read through, with pictures.</p>
       </div>
       <div class="ideas-grid" style="margin-top:2rem;">
-{dream_home_index_cards()}        <a class="idea-card" href="a-quiet-island-to-yourself/index.html">
+{dream_home_index_cards()}{blackout_index_card()}        <a class="idea-card" href="a-quiet-island-to-yourself/index.html">
           <div class="thumb"><img src="a-quiet-island-to-yourself/hero.jpg" alt="Aerial view of a quiet bay with red rock outcrops, a pale beach, pine-covered slopes and a few sailboats at anchor on calm water." /></div>
           <div class="body">
             <p class="eyebrow">Field Notes</p>
@@ -4181,6 +4182,113 @@ def write_field_notes_quiet_island():
     (out / "index.html").write_text(html)
 
 
+# ---------------------------------------------------------------- Blackout Essentials (unlisted)
+# Companion checklist to the Blackout Essentials video (bo01, en v3). Unlisted while BLACKOUT_LISTED
+# is False: robots noindex,nofollow, no homepage / Field Notes cards, kept out of sitemap.xml by
+# UNLISTED_PAGES in i18n_fr.py, and skipped by gear_from_field_notes (it reads public pages only).
+# The FR twin uses the hand-written body-fr.html (data-native-fr) when it exists; until then the
+# page is English only (no FR twin, no EN|FR switch).
+BLACKOUT_SLUG = "blackout-essentials"
+BLACKOUT_LISTED = True
+BLACKOUT_TITLE = "Blackout Essentials"
+BLACKOUT_TAGLINE = "A Quiet Checklist for When the Lights Go Out"
+BLACKOUT_DESC = "The checklist from our Blackout Essentials video: water stored and a way to filter it, food that keeps, power you can store and sun to refill it, and light, a radio, first aid, tools, papers and cash by the door."
+BLACKOUT_HERO_ALT = "A living-room floor in daylight laid out with blackout supplies: water jugs, a bucket, a red toolbox, a sleeping bag, folded blankets and a power station, with a radio, a lantern, a first-aid kit and sealed food bags on the coffee table."
+
+
+def blackout_home_card() -> str:
+    if not BLACKOUT_LISTED:
+        return ""
+    return f"""      <a class="fn-feature" href="field-notes/{BLACKOUT_SLUG}/index.html">
+        <div class="thumb">
+          <img src="field-notes/{BLACKOUT_SLUG}/hero.jpg" width="1600" height="900" alt="{esc(BLACKOUT_HERO_ALT)}" />
+        </div>
+        <div class="body">
+          <p class="eyebrow">Field Notes</p>
+          <h2>{BLACKOUT_TITLE}</h2>
+          <p>{esc(BLACKOUT_DESC)}</p>
+          <span class="btn-feature">Read the guide</span>
+        </div>
+      </a>
+"""
+
+
+def blackout_index_card() -> str:
+    if not BLACKOUT_LISTED:
+        return ""
+    return f"""        <a class="idea-card" href="{BLACKOUT_SLUG}/index.html">
+          <div class="thumb"><img src="{BLACKOUT_SLUG}/hero.jpg" alt="{esc(BLACKOUT_HERO_ALT)}" /></div>
+          <div class="body">
+            <p class="eyebrow">Field Notes</p>
+            <h3>{BLACKOUT_TITLE}</h3>
+            <p>{esc(BLACKOUT_DESC)}</p>
+          </div>
+        </a>
+"""
+
+
+def write_field_notes_blackout_essentials():
+    """Field Notes: Blackout Essentials."""
+    prefix = "../../"
+    slug = BLACKOUT_SLUG
+    out = PUBLIC / "field-notes" / slug
+    out.mkdir(parents=True, exist_ok=True)
+    src = FIELD_NOTES_CONTENT / slug
+    body = (src / "body-en.html").read_text()
+    has_fr = (src / "body-fr.html").exists()
+    wrap_attr = f' data-native-fr="field-notes/{slug}/body-fr.html"' if has_fr else ' data-ll-en-only="1"'
+    robots = "" if BLACKOUT_LISTED else '<meta name="robots" content="noindex,nofollow" />\n'
+    ai_note = (
+        "The hero and social images on this page are stills from our AI-generated Blackout Essentials video. "
+        "They show a concept home, not a real property, and they are not photographs of the products named here. "
+        "Product photos are the listings' own Amazon images."
+    )
+    og = f"{SITE_URL}/field-notes/{slug}/social-en-1200x630.jpg"
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+{head_meta(BLACKOUT_TITLE + ": " + BLACKOUT_TAGLINE + " \u2014 Lock & Linen", BLACKOUT_DESC, f"/field-notes/{slug}/", og)}
+{robots}{FAVICON.format(p=prefix)}<link rel="stylesheet" href="{prefix}css/site.css" />
+</head>
+<body>
+{header(prefix)}
+
+  <section class="hero fn-hero" aria-label="{BLACKOUT_TITLE}">
+    <img src="hero.jpg" width="1600" height="900" alt="{esc(BLACKOUT_HERO_ALT)}" />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">Field Notes</p>
+      <h1>{BLACKOUT_TITLE}</h1>
+      <p class="tagline">{BLACKOUT_TAGLINE}</p>
+    </div>
+  </section>
+
+  <article class="fn-article">
+    <div class="wrap"{wrap_attr}>
+{body}
+    </div>
+  </article>
+
+{footer(ai_note, prefix)}
+</body>
+</html>
+"""
+    (out / "index.html").write_text(html)
+
+
+def patch_blackout_essentials_fr():
+    """Point the FR twin at the French social image, if there is one."""
+    path = PUBLIC / "fr" / "field-notes" / BLACKOUT_SLUG / "index.html"
+    if not path.exists() or not (PUBLIC / "field-notes" / BLACKOUT_SLUG / "social-fr-1200x630.jpg").exists():
+        return
+    html = path.read_text()
+    html = html.replace(
+        f"{SITE_URL}/field-notes/{BLACKOUT_SLUG}/social-en-1200x630.jpg",
+        f"{SITE_URL}/field-notes/{BLACKOUT_SLUG}/social-fr-1200x630.jpg",
+    )
+    path.write_text(html)
+
+
 def patch_unlisted_island_fr():
     """Point the FR page at the French social image and the French ISED page."""
     path = PUBLIC / "fr" / "field-notes" / "a-quiet-island-to-yourself" / "index.html"
@@ -4309,6 +4417,7 @@ def main():
     patch_unlisted_solar_fr()
     patch_unlisted_cameras_fr()
     patch_unlisted_island_fr()
+    patch_blackout_essentials_fr()
     patch_dream_homes_fr()
     print("Patching FR gear page with public Field Notes products and checklist…")
     print(" ", gear_from_field_notes.patch_fr())
