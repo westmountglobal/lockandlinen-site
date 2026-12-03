@@ -211,7 +211,7 @@ def product_card_html(card: dict, featured_html: str, lang: str) -> str:
     url = amazon_url(card["asin"])
     badge = card.get("badge") or ("Carnets de terrain" if lang == "fr" else "Field Notes")
     alt = card.get("alt") or card["title"]
-    btn = "Voir sur Amazon" if lang == "fr" else "View on Amazon"
+    btn = "Voir le prix sur Amazon" if lang == "fr" else "Check price on Amazon"
     img = card["image"]
     return f"""        <article class="product" id="gear-{esc(card['asin'])}">
           <span class="ph-badge">{esc(badge)}</span>
@@ -721,11 +721,34 @@ def _gear_paths(lang: str) -> Path:
     return PUBLIC / "guides" / "gear-wed-put-in-these-homes" / "index.html"
 
 
+AMAZON_BTN_LABEL = {
+    "en": "Check price on Amazon",
+    "fr": "Voir le prix sur Amazon",
+}
+AMAZON_BTN_OLD = {
+    "en": ("View on Amazon", "Check price on Amazon"),
+    "fr": ("Voir sur Amazon", "Voir le prix sur Amazon"),
+}
+
+
+def relabel_amazon_buttons(html: str, lang: str) -> str:
+    """Update labels on existing catalogue cards without touching hrefs or images."""
+    new = AMAZON_BTN_LABEL[lang]
+    olds = AMAZON_BTN_OLD[lang]
+    pat = re.compile(
+        r'(<a class="btn-soon btn-amazon"[^>]*>)(?:'
+        + "|".join(re.escape(s) for s in olds)
+        + r')(</a>)'
+    )
+    return pat.sub(rf"\1{new}\2", html)
+
+
 def patch(lang: str) -> dict:
     path = _gear_paths(lang)
     if not path.exists():
         raise SystemExit(f"missing gear page {path}")
     html = path.read_text()
+    html = relabel_amazon_buttons(html, lang)
     # Existing catalogue ASINs: read from the EN page when patching FR,
     # because ids are copied over, and we must not treat newly injected
     # Field Notes cards as "already in the showcase".

@@ -878,6 +878,8 @@ CSS = r"""
   --teak: #8b5e3c;
   --lagoon: #2a7a7b;
   --lagoon-deep: #1d5a5b;
+  --amazon-cta: #9c3b1e;
+  --amazon-cta-deep: #7a2d16;
   --card: #ffffff;
   --line: #e2d9c8;
   --placeholder: #d4cdc0;
@@ -1547,10 +1549,23 @@ body.ll-cookie-open { padding-bottom: var(--ll-cookie-banner-h, 9rem); }
   margin: 0.7rem 0.95rem 0;
 }
 .btn-amazon {
-  background: var(--lagoon); color: #fff; border-color: var(--lagoon-deep);
-  cursor: pointer; text-decoration: none;
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; box-sizing: border-box;
+  font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em;
+  line-height: 1.25; text-transform: none; text-decoration: none;
+  padding: 0.95rem 1rem;
+  background: var(--amazon-cta); color: #fff;
+  border: 1px solid var(--amazon-cta-deep); border-radius: 8px;
+  cursor: pointer;
 }
-.btn-amazon:hover { filter: brightness(1.05); color: #fff; }
+.btn-amazon:hover,
+.btn-amazon:focus-visible {
+  background: var(--amazon-cta-deep); color: #fff; filter: none;
+}
+.btn-amazon:focus-visible {
+  outline: 2px solid var(--amazon-cta);
+  outline-offset: 2px;
+}
 @media (max-width: 560px) {
   .fn-glance .shop-grid,
   .fn-section .shop-grid { grid-template-columns: 1fr 1fr; }
@@ -2542,7 +2557,7 @@ def fn_product_card(asin, image, alt, badge, title, blurb):
           <div class="ph-body">
             <h3>{title}</h3>
             <p>{blurb}</p>
-            <a class="btn-soon btn-amazon" href="{url}" {AMAZON_REL}>View on Amazon</a>
+            <a class="btn-soon btn-amazon" href="{url}" {AMAZON_REL}>Check price on Amazon</a>
           </div>
         </article>
 """
