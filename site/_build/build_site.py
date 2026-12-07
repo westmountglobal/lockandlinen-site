@@ -1580,6 +1580,133 @@ body.ll-cookie-open { padding-bottom: var(--ll-cookie-banner-h, 9rem); }
 .fn-compare th { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .fn-compare a { color: var(--lagoon); }
 .fn-warning { border-left: 3px solid var(--amazon-cta); padding: 0.2rem 0 0.2rem 0.9rem; }
+
+/* Blackout Tonight? article only — headline-first header + urgency-pamphlet typography. */
+.page-bolt .bolt-masthead {
+  background: var(--cream);
+  padding: 1.6rem 0 0;
+}
+.page-bolt .bolt-masthead .wrap { max-width: 52rem; }
+.page-bolt .bolt-kicker {
+  display: inline-block;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--amazon-cta);
+  padding: 0.38rem 0.7rem;
+  margin: 0 0 1rem;
+  border-radius: 2px;
+}
+.page-bolt .bolt-masthead h1 {
+  font-family: "Helvetica Neue Condensed", "Arial Narrow", "Franklin Gothic Condensed", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(2.5rem, 6.8vw, 4.6rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  max-width: 16ch;
+  margin: 0;
+}
+.page-bolt .bolt-tagline {
+  margin: 0.9rem 0 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  max-width: 36ch;
+}
+.page-bolt .bolt-band {
+  max-width: 52rem;
+  margin: 1.35rem auto 0;
+  padding: 0 1.25rem;
+}
+.page-bolt .bolt-band img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  object-position: center 58%;
+  border-radius: 2px;
+}
+.page-bolt .fn-article { padding: 1.6rem 0 3.4rem; }
+.page-bolt .fn-article .wrap { max-width: 52rem; }
+.page-bolt .fn-article h2,
+.page-bolt .fn-glance h2,
+.page-bolt .fn-section h2 {
+  font-family: "Helvetica Neue Condensed", "Arial Narrow", "Franklin Gothic Condensed", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(1.05rem, 2.1vw, 1.28rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  max-width: 36ch;
+  color: var(--ink);
+  border-left: 4px solid var(--amazon-cta);
+  padding-left: 0.75rem;
+  margin: 0 0 0.95rem;
+}
+.page-bolt .fn-copy,
+.page-bolt .fn-glance,
+.page-bolt .fn-compare-wrap { max-width: 48ch; }
+.page-bolt .fn-copy p,
+.page-bolt .fn-copy li,
+.page-bolt .fn-copy ol {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.page-bolt .fn-copy p { margin-bottom: 0.8rem; }
+.page-bolt .fn-copy li { margin: 0 0 0.4rem; }
+.page-bolt .fn-copy ol { margin: 0 0 1rem; padding-left: 1.2rem; }
+.page-bolt .fn-glance {
+  border: 1.5px solid var(--ink);
+  padding: 1.15rem 1.2rem 0.7rem;
+  margin: 0.4rem 0 2rem;
+}
+.page-bolt .fn-glance ul { margin-bottom: 0.35rem; }
+.page-bolt .fn-compare-wrap {
+  border: 1.5px solid var(--ink);
+  overflow-x: auto;
+  margin: 0.2rem 0 0;
+  padding: 0;
+}
+.page-bolt .fn-compare { margin: 0; }
+.page-bolt .fn-compare th {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+.page-bolt .fn-compare th,
+.page-bolt .fn-compare td {
+  border-bottom: 1px solid var(--ink);
+  padding: 0.55rem 0.7rem;
+}
+.page-bolt .fn-compare tr:last-child td { border-bottom: 0; }
+.page-bolt .fn-copy p.fn-warning,
+.page-bolt .fn-warning {
+  background: #2a1210;
+  color: #fff;
+  border-left: 6px solid var(--amazon-cta);
+  padding: 1rem 1.15rem;
+  margin: 1.15rem 0 1.25rem;
+  font-weight: 600;
+}
+.page-bolt .fn-copy p.fn-warning strong,
+.page-bolt .fn-warning strong { color: #fff; font-weight: 800; }
+@media (max-width: 720px) {
+  .page-bolt .bolt-masthead { padding-top: 1.05rem; }
+  .page-bolt .bolt-masthead h1 { font-size: clamp(2.25rem, 11.5vw, 3rem); max-width: none; }
+  .page-bolt .bolt-band { margin-top: 1.1rem; }
+  .page-bolt .bolt-band img { height: 148px; }
+  .page-bolt .fn-copy p,
+  .page-bolt .fn-copy li { font-size: 1rem; line-height: 1.45; }
+}
 @media (max-width: 560px) {
   .fn-glance .shop-grid,
   .fn-section .shop-grid { grid-template-columns: 1fr 1fr; }
@@ -4348,18 +4475,19 @@ def write_field_notes_blackout_emergency_power():
 {head_meta(BOLT_TITLE + " \u2014 Lock & Linen", BOLT_DESC, f"/field-notes/{slug}/", og)}
 {robots}{FAVICON.format(p=prefix)}<link rel="stylesheet" href="{prefix}css/site.css" />
 </head>
-<body>
+<body class="page-bolt">
 {header(prefix)}
 
-  <section class="hero fn-hero" aria-label="{esc(BOLT_TITLE)}">
-    <img src="hero.jpg" width="1600" height="900" alt="{esc(BOLT_HERO_ALT)}" />
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-copy">
-      <p class="eyebrow">Field Notes</p>
-      <h1>{esc(BOLT_TITLE)}</h1>
-      <p class="tagline">{BOLT_TAGLINE}</p>
+  <header class="bolt-masthead">
+    <div class="wrap">
+      <p class="bolt-kicker">Power outage prep</p>
+      <h1>Blackout Tonight? <br>The Emergency Power Kit a Normal House Actually Needs</h1>
+      <p class="bolt-tagline">{BOLT_TAGLINE}</p>
     </div>
-  </section>
+    <figure class="bolt-band">
+      <img src="hero.jpg" width="1600" height="900" alt="{esc(BOLT_HERO_ALT)}" />
+    </figure>
+  </header>
 
   <article class="fn-article">
     <div class="wrap" data-ll-en-only="1">
