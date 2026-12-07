@@ -1847,6 +1847,16 @@ body.ll-cookie-open { padding-bottom: var(--ll-cookie-banner-h, 9rem); }
 }
 .page-bolt .bolt-share-copy:hover,
 .page-bolt .bolt-share-copy:focus-visible { background: var(--amazon-cta-deep); }
+
+.page-bolt .bolt-associate {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 0.4rem 0 0;
+  max-width: 48ch;
+}
 @media (max-width: 720px) {
   .page-bolt .bolt-masthead { padding-top: 1.05rem; }
   .page-bolt .bolt-masthead h1 { font-size: clamp(2.25rem, 11.5vw, 3rem); max-width: none; }
