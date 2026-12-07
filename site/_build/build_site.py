@@ -1566,6 +1566,20 @@ body.ll-cookie-open { padding-bottom: var(--ll-cookie-banner-h, 9rem); }
   outline: 2px solid var(--amazon-cta);
   outline-offset: 2px;
 }
+/* Sales badge (top-right of a product card). Only shown where the live Amazon listing backs it up. */
+.product .sale-badge {
+  position: absolute; top: 0.55rem; right: 0.55rem; z-index: 1;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--lagoon-deep); color: #fff;
+  padding: 0.28rem 0.5rem; border-radius: 4px;
+}
+.fn-compare-wrap { overflow-x: auto; margin: 0.6rem 0 0; max-width: 62ch; }
+.fn-compare { width: 100%; border-collapse: collapse; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.86rem; }
+.fn-compare th, .fn-compare td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--line); }
+.fn-compare th { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.fn-compare a { color: var(--lagoon); }
+.fn-warning { border-left: 3px solid var(--amazon-cta); padding: 0.2rem 0 0.2rem 0.9rem; }
 @media (max-width: 560px) {
   .fn-glance .shop-grid,
   .fn-section .shop-grid { grid-template-columns: 1fr 1fr; }
@@ -2584,6 +2598,7 @@ def write_field_notes():
     write_field_notes_quiet_look()
     write_field_notes_quiet_island()
     write_field_notes_blackout_essentials()
+    write_field_notes_blackout_emergency_power()
     write_field_notes_dream_homes()
 
 
@@ -2608,7 +2623,7 @@ def write_field_notes_index():
         <p>Longer pieces on comfort that stays on, and the quiet objects that belong in these rooms. Written to be read through, with pictures.</p>
       </div>
       <div class="ideas-grid" style="margin-top:2rem;">
-{dream_home_index_cards()}{blackout_index_card()}        <a class="idea-card" href="a-quiet-island-to-yourself/index.html">
+{dream_home_index_cards()}{bolt_index_card()}{blackout_index_card()}        <a class="idea-card" href="a-quiet-island-to-yourself/index.html">
           <div class="thumb"><img src="a-quiet-island-to-yourself/hero.jpg" alt="Aerial view of a quiet bay with red rock outcrops, a pale beach, pine-covered slopes and a few sailboats at anchor on calm water." /></div>
           <div class="body">
             <p class="eyebrow">Field Notes</p>
@@ -4291,6 +4306,87 @@ def write_field_notes_blackout_essentials():
     (out / "index.html").write_text(html)
 
 
+BOLT_SLUG = "blackout-emergency-power"
+BOLT_LISTED = True  # Elias, Mon 2026-12-07 ~7:23 AM Toronto, voice call (Cass chat): publish. Set False to take it back to noindex + unlisted.
+BOLT_TITLE = "Blackout Tonight? The Emergency Power Kit a Normal House Actually Needs"
+BOLT_TAGLINE = "Power station, lantern, power bank and solar panel"
+BOLT_DESC = "When the power goes out, start with one power station for the fridge, lights and router, then add a lantern, a power bank and a solar panel. Never run a gas generator indoors."
+BOLT_HERO_ALT = "A living-room floor in daylight laid out with blackout supplies: water jugs, a bucket, a red toolbox, a sleeping bag, folded blankets and a power station, with a radio, a lantern, a first-aid kit and sealed food bags on the coffee table."
+
+
+def bolt_index_card() -> str:
+    if not BOLT_LISTED:
+        return ""
+    return f"""        <a class="idea-card" href="{BOLT_SLUG}/index.html">
+          <div class="thumb"><img src="{BOLT_SLUG}/hero.jpg" alt="{esc(BOLT_HERO_ALT)}" /></div>
+          <div class="body">
+            <p class="eyebrow">Field Notes</p>
+            <h3>{esc(BOLT_TITLE)}</h3>
+            <p>{esc(BOLT_DESC)}</p>
+          </div>
+        </a>
+"""
+
+
+def write_field_notes_blackout_emergency_power():
+    """Field Notes: Blackout Tonight? (English only, no FR twin)."""
+    prefix = "../../"
+    slug = BOLT_SLUG
+    out = PUBLIC / "field-notes" / slug
+    out.mkdir(parents=True, exist_ok=True)
+    body = (FIELD_NOTES_CONTENT / slug / "body-en.html").read_text()
+    robots = "" if BOLT_LISTED else '<meta name="robots" content="noindex,nofollow" />\n'
+    ai_note = (
+        "The hero image on this page is a still from an AI-generated Lock & Linen video. "
+        "It shows a concept home, not a real property, and it is not a photograph of the products named here. "
+        "Product photos are the listings' own Amazon images."
+    )
+    og = f"{SITE_URL}/field-notes/{slug}/hero.jpg"
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+{head_meta(BOLT_TITLE + " \u2014 Lock & Linen", BOLT_DESC, f"/field-notes/{slug}/", og)}
+{robots}{FAVICON.format(p=prefix)}<link rel="stylesheet" href="{prefix}css/site.css" />
+</head>
+<body>
+{header(prefix)}
+
+  <section class="hero fn-hero" aria-label="{esc(BOLT_TITLE)}">
+    <img src="hero.jpg" width="1600" height="900" alt="{esc(BOLT_HERO_ALT)}" />
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">Field Notes</p>
+      <h1>{esc(BOLT_TITLE)}</h1>
+      <p class="tagline">{BOLT_TAGLINE}</p>
+    </div>
+  </section>
+
+  <article class="fn-article">
+    <div class="wrap" data-ll-en-only="1">
+{body}
+    </div>
+  </article>
+
+{footer(ai_note, prefix)}
+</body>
+</html>
+"""
+    (out / "index.html").write_text(html)
+
+
+def append_en_only_sitemap():
+    """EN-only pages have no FR twin, so i18n_fr's bilingual sitemap skips them. Add them here."""
+    if not BOLT_LISTED:
+        return
+    sm = PUBLIC / "sitemap.xml"
+    loc = f"{SITE_URL}/field-notes/{BOLT_SLUG}/"
+    t = sm.read_text()
+    if loc in t:
+        return
+    entry = f"  <url>\n    <loc>{loc}</loc>\n    <changefreq>weekly</changefreq>\n  </url>\n"
+    sm.write_text(t.replace("</urlset>", entry + "</urlset>"))
+
+
 def patch_blackout_essentials_fr():
     """Point the FR twin at the French social image, if there is one."""
     path = PUBLIC / "fr" / "field-notes" / BLACKOUT_SLUG / "index.html"
@@ -4434,6 +4530,7 @@ def main():
     patch_unlisted_island_fr()
     patch_blackout_essentials_fr()
     patch_dream_homes_fr()
+    append_en_only_sitemap()
     print("Patching FR gear page with public Field Notes products and checklist…")
     print(" ", gear_from_field_notes.patch_fr())
 

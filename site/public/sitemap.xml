@@ -532,4 +532,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lockandlinen.com/stories/volcanic-plateau/" />
     <changefreq>weekly</changefreq>
   </url>
+  <url>
+    <loc>https://lockandlinen.com/field-notes/blackout-emergency-power/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>

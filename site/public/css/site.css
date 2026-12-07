@@ -696,6 +696,20 @@ body.ll-cookie-open { padding-bottom: var(--ll-cookie-banner-h, 9rem); }
   outline: 2px solid var(--amazon-cta);
   outline-offset: 2px;
 }
+/* Sales badge (top-right of a product card). Only shown where the live Amazon listing backs it up. */
+.product .sale-badge {
+  position: absolute; top: 0.55rem; right: 0.55rem; z-index: 1;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--lagoon-deep); color: #fff;
+  padding: 0.28rem 0.5rem; border-radius: 4px;
+}
+.fn-compare-wrap { overflow-x: auto; margin: 0.6rem 0 0; max-width: 62ch; }
+.fn-compare { width: 100%; border-collapse: collapse; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.86rem; }
+.fn-compare th, .fn-compare td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--line); }
+.fn-compare th { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.fn-compare a { color: var(--lagoon); }
+.fn-warning { border-left: 3px solid var(--amazon-cta); padding: 0.2rem 0 0.2rem 0.9rem; }
 @media (max-width: 560px) {
   .fn-glance .shop-grid,
   .fn-section .shop-grid { grid-template-columns: 1fr 1fr; }
